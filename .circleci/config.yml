@@ -5,10 +5,13 @@ jobs:
     docker:
       - image: cimg/openjdk:17.0
     steps:
+      - add_ssh_keys
       - run:
-          name: Configure git to use HTTPS
-          command: git config --global url."https://github.com/".insteadOf "git@github.com:"
-      - checkout
+          name: Checkout code
+          command: |
+            mkdir -p ~/.ssh
+            ssh-keyscan -H github.com >> ~/.ssh/known_hosts
+            git clone --depth 1 --branch "$CIRCLE_BRANCH" "$CIRCLE_REPOSITORY_URL" .
       - restore_cache:
           keys:
             - v1-maven-{{ checksum "pom.xml" }}
