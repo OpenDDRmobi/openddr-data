@@ -5,6 +5,9 @@ jobs:
     docker:
       - image: cimg/openjdk:17.0
     steps:
+      - run:
+          name: Configure git to use HTTPS
+          command: git config --global url."https://github.com/".insteadOf "git@github.com:"
       - checkout
       - restore_cache:
           keys:
